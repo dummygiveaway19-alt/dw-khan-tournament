@@ -1,18 +1,35 @@
-# DW Free Fire Tournament — Prototype
+# DW KHAN TOURNAMENT
 
-This is a responsive front-end prototype for the requested Android-friendly tournament website.
+Player web app + admin panel + Express API + PostgreSQL schema.
 
-## Run
-Open `index.html` in a browser, or host the folder on a static web host.
+## Features in this starter build
+- Username/password registration and login; optional phone field.
+- Player and admin roles.
+- Separate deposit and winning wallets.
+- Tournament listing and joining; Bermuda Survival, Clash Squad, Lone Wolf, and One-vs-One.
+- Manual deposit requests for admin review.
+- Withdrawal requests require UPI ID and ₹50–₹2,000. Winning-wallet funds are reserved immediately; rejection refunds them.
+- Admin can create tournaments, review requests, and enter player prize results.
+- Match and wallet request history endpoint.
+- Health endpoint at `/api/health`.
 
-## Included screens
-- Tournament dashboard and Free/Paid filters
-- Bermuda Survival, Clash Squad Rank, Lone Wolf and One V One sample cards
-- Deposit and Winning Balance wallet preview
-- Demo Add Coins and Withdrawal dialogs
-- Admin-managed prize concept (positions 1–8)
+## Deploy
+1. Create a PostgreSQL database.
+2. Run `database/schema.sql` against it.
+3. Copy `.env.example` to `.env` and set `DATABASE_URL` and a long random `JWT_SECRET`.
+4. Install and run: `npm install && npm start`.
+5. Deploy this Node app to a Node hosting service with persistent environment variables and HTTPS.
 
-## Important limitations
-This is a UI prototype, not a production app. It does not process payments, credit coins, authenticate players, store tournament registrations, verify match results, send withdrawals, or provide an admin backend. Those require a secure server, database, verified UPI/payment integration, audit logs, and admin authentication. The demo buttons explicitly do not move money or credit coins.
+## Create the first admin
+Register a normal account through the app, then run this SQL once using your database console:
+```sql
+UPDATE users SET role='admin' WHERE username='YOUR_USERNAME';
+```
+Change the placeholder to the username you registered.
 
-To create an installable Android APK, this web prototype must next be wrapped with an Android app framework (for example, Capacitor) and built/signed using Android tooling.
+## Important setup before real-money use
+- Configure a real PhonePe/UPI QR and payment verification process; this starter only records manual deposit requests and does not process payments.
+- Admin manually pays approved withdrawals outside the app.
+- Google OAuth is not wired yet; username/password login is implemented.
+- Add operational security review, backups, rate limiting, audit logging, and legal/compliance review before public launch.
+- Never publish `.env` or secrets in GitHub.
