@@ -1,35 +1,33 @@
-# DW KHAN TOURNAMENT
+# DW KHAN TOURNAMENT — Full-stack source
 
-Player web app + admin panel + Express API + PostgreSQL schema.
+A responsive esports tournament portal source package with a dark gaming interface, player registration/login, tournament listing/joining, separate deposit and winning wallets, deposit/withdrawal requests, and an admin console.
 
-## Features in this starter build
-- Username/password registration and login; optional phone field.
-- Player and admin roles.
-- Separate deposit and winning wallets.
-- Tournament listing and joining; Bermuda Survival, Clash Squad, Lone Wolf, and One-vs-One.
-- Manual deposit requests for admin review.
-- Withdrawal requests require UPI ID and ₹50–₹2,000. Winning-wallet funds are reserved immediately; rejection refunds them.
-- Admin can create tournaments, review requests, and enter player prize results.
-- Match and wallet request history endpoint.
-- Health endpoint at `/api/health`.
+## Files
+- `server.js` — Express API and static web server
+- `public/index.html`, `public/style.css`, `public/app.js` — responsive web interface
+- `schema.sql` — PostgreSQL schema
+- `.env.example` — environment template
+- `ANDROID_BUILD_GUIDE.md` — steps for creating a native Android shell after deployment
+
+## Requirements
+- Node.js 18 or newer
+- PostgreSQL
+- Node.js hosting (GitHub Pages alone cannot run this backend)
 
 ## Deploy
-1. Create a PostgreSQL database.
-2. Run `database/schema.sql` against it.
-3. Copy `.env.example` to `.env` and set `DATABASE_URL` and a long random `JWT_SECRET`.
-4. Install and run: `npm install && npm start`.
-5. Deploy this Node app to a Node hosting service with persistent environment variables and HTTPS.
+1. Create a PostgreSQL database and run `schema.sql`.
+2. Set environment variables from `.env.example` on your Node.js host: `DATABASE_URL`, a strong random `JWT_SECRET` (32+ characters), and initial `ADMIN_USERNAME` / `ADMIN_PASSWORD`.
+3. Run `npm install` then `npm start`.
+4. Test registration, login, tournament APIs, and admin actions before inviting players.
+5. Remove the bootstrap `ADMIN_PASSWORD` environment variable after confirming the first admin can log in.
 
-## Create the first admin
-Register a normal account through the app, then run this SQL once using your database console:
-```sql
-UPDATE users SET role='admin' WHERE username='YOUR_USERNAME';
-```
-Change the placeholder to the username you registered.
+## Wallet rules in this source
+- Deposits require admin review before credit.
+- Withdrawals are ₹50–₹2,000 and are reserved/deducted from winning wallet on request.
+- Rejected withdrawals are refunded.
+- Approved payout is manual outside the app; this is not a payment gateway.
 
-## Important setup before real-money use
-- Configure a real PhonePe/UPI QR and payment verification process; this starter only records manual deposit requests and does not process payments.
-- Admin manually pays approved withdrawals outside the app.
-- Google OAuth is not wired yet; username/password login is implemented.
-- Add operational security review, backups, rate limiting, audit logging, and legal/compliance review before public launch.
-- Never publish `.env` or secrets in GitHub.
+## Important scope / launch checks
+This is a source project, not a deployed live backend and not a compiled APK. Google OAuth is not configured. Admin result entry exists at API level but there is no complete result-entry UI. Room credentials are not exposed in the public tournament listing. Add participant-only room access, audit logs, rate limiting, backups, HTTPS, security review, and applicable legal/age/payment compliance before handling real money.
+
+For Android packaging, follow `ANDROID_BUILD_GUIDE.md` after the HTTPS website is deployed. Android Studio, SDK, and signing credentials are required to produce a signed APK.

@@ -1,1 +1,77 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DW KHAN TOURNAMENT</title><link rel="stylesheet" href="/style.css"></head><body><header><h1>DW KHAN <span>TOURNAMENT</span></h1><p>Esports • Compete • Win</p></header><main><section class="panel" id="auth"><h2>Player Login / Register</h2><input id="username" placeholder="Username"><input id="password" type="password" placeholder="Password (8+ characters)"><input id="phone" placeholder="Phone (optional)"><div class="actions"><button onclick="login()">Login</button><button class="secondary" onclick="register()">Create account</button></div><small>Username + password login. Phone number is optional.</small></section><section class="panel hidden" id="dashboard"><div class="top"><h2 id="welcome">Welcome</h2><button class="secondary" onclick="logout()">Logout</button></div><div class="wallets"><div>Deposit Wallet<strong id="deposit">₹0</strong></div><div>Winning Wallet<strong id="winning">₹0</strong></div></div><h3>Tournaments</h3><div id="tournaments"></div><h3>Deposit Request</h3><input id="depAmount" type="number" placeholder="Amount ₹"><input id="depRef" placeholder="Payment reference / UTR"><button onclick="deposit()">Send Deposit Request</button><h3>Withdraw Winnings</h3><input id="wdAmount" type="number" placeholder="Amount ₹50–₹2,000"><input id="upi" placeholder="Your UPI ID"><button onclick="withdraw()">Send Withdrawal Request</button><h3>History</h3><button class="secondary" onclick="history()">Refresh History</button><pre id="history"></pre></section><section class="panel hidden" id="admin"><h2>Admin Panel</h2><h3>Create Tournament</h3><input id="tTitle" placeholder="Tournament title"><select id="tGame"><option>Bermuda Survival</option><option>Clash Squad</option><option>Lone Wolf</option><option>One-vs-One</option></select><input id="tFee" type="number" placeholder="Entry fee (0 = free)"><input id="tTime" type="datetime-local"><button onclick="createTournament()">Create Tournament</button><h3>Pending Requests</h3><button onclick="requests()">Load Requests</button><pre id="requests"></pre></section><p id="msg" role="status"></p></main><footer>DW KHAN TOURNAMENT</footer><script src="/app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <title>DW KHAN TOURNAMENT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">DW</span><span>KHAN <b>TOURNAMENT</b></span></a>
+    <div class="top-actions"><span id="whoami" class="whoami">Guest</span><button id="logoutBtn" class="btn btn-ghost hidden">Logout</button></div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">COMPETE • WIN • REPEAT</p>
+        <h1>YOUR NEXT<br><span>VICTORY</span> STARTS HERE.</h1>
+        <p class="hero-sub">Join tournaments, track your wallet and compete with the community.</p>
+        <div class="hero-tags"><span>LIVE TOURNAMENTS</span><span>PLAYER WALLET</span><span>FAIR PLAY</span></div>
+      </div>
+      <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="trophy">🏆</div><div class="hero-glow"></div><div class="hero-stamp">DW<br><small>ARENA</small></div></div>
+    </section>
+
+    <section id="authPanel" class="panel auth-panel">
+      <div class="section-head"><div><p class="eyebrow">PLAYER ACCESS</p><h2>Enter the Arena</h2></div><span class="live-dot">SECURE LOGIN</span></div>
+      <div class="auth-grid">
+        <form id="loginForm" class="form-card">
+          <h3>Welcome back</h3><label>Username<input name="username" minlength="3" maxlength="20" required autocomplete="username" placeholder="Your username"></label>
+          <label>Password<input name="password" type="password" required autocomplete="current-password" placeholder="Your password"></label>
+          <button class="btn btn-primary" type="submit">LOGIN <span>→</span></button>
+          <p class="form-note">Use your registered username and password.</p>
+        </form>
+        <form id="registerForm" class="form-card form-card-alt">
+          <h3>Create player account</h3><label>Username<input name="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" required autocomplete="username" placeholder="3–20 letters, numbers or _"></label>
+          <label>Password<input name="password" type="password" minlength="8" required autocomplete="new-password" placeholder="At least 8 characters"></label>
+          <label>Phone <span class="optional">OPTIONAL</span><input name="phone" maxlength="30" autocomplete="tel" placeholder="For contact only"></label>
+          <button class="btn btn-outline" type="submit">CREATE ACCOUNT <span>→</span></button>
+          <p class="form-note">No phone OTP required.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="section-head dashboard-head"><div><p class="eyebrow">PLAYER DASHBOARD</p><h2>Welcome to the Arena</h2></div><button id="refreshBtn" class="btn btn-ghost">↻ Refresh</button></div>
+      <div class="wallet-grid">
+        <article class="wallet-card"><span>DEPOSIT WALLET</span><strong id="depositBalance">₹0.00</strong><small>Entry fees</small></article>
+        <article class="wallet-card wallet-winning"><span>WINNING WALLET</span><strong id="winningBalance">₹0.00</strong><small>Withdrawable winnings</small></article>
+      </div>
+      <div class="content-grid">
+        <section class="panel"><div class="section-head"><div><p class="eyebrow">FIND YOUR MATCH</p><h2>Open Tournaments</h2></div></div><div id="tournamentList" class="tournament-list"><p class="muted">Loading tournaments…</p></div></section>
+        <aside class="panel"><p class="eyebrow">WALLET ACTIONS</p><h2>Manage Funds</h2>
+          <form id="depositForm" class="compact-form"><h3>Request deposit</h3><label>Amount (₹)<input name="amount" type="number" min="10" max="50000" step="0.01" required placeholder="Minimum ₹10"></label><label>Payment reference<input name="reference" maxlength="120" placeholder="UTR / reference (optional)"></label><button class="btn btn-primary" type="submit">SEND DEPOSIT REQUEST</button><p class="form-note">Admin approval is required to credit your wallet.</p></form>
+          <div class="form-divider"></div>
+          <form id="withdrawForm" class="compact-form"><h3>Withdraw winnings</h3><label>Amount (₹)<input name="amount" type="number" min="50" max="2000" step="0.01" required placeholder="₹50 to ₹2,000"></label><label>Your UPI ID<input name="upi_id" required placeholder="name@bank"></label><button class="btn btn-outline" type="submit">SEND WITHDRAWAL REQUEST</button><p class="form-note">Amount is reserved immediately. Rejected requests are refunded.</p></form>
+        </aside>
+      </div>
+      <section class="panel history-panel"><div class="section-head"><div><p class="eyebrow">YOUR ACTIVITY</p><h2>Recent History</h2></div></div><div id="history" class="history-grid"><p class="muted">No history loaded.</p></div></section>
+    </section>
+
+    <section id="adminPanel" class="panel hidden">
+      <div class="section-head"><div><p class="eyebrow">CONTROL ROOM</p><h2>Admin Console</h2></div><span class="admin-chip">ADMIN</span></div>
+      <div class="content-grid admin-grid">
+        <div><h3>Create tournament</h3><form id="createTournamentForm" class="compact-form"><label>Tournament title<input name="title" required placeholder="Weekend Battle"></label><label>Game<input name="game" required placeholder="BGMI / Free Fire"></label><label>Entry fee (₹)<input name="entry_fee" type="number" min="0" step="0.01" value="0" required></label><label>Match time<input name="match_time" type="datetime-local"></label><label>Room ID<input name="room_id"></label><label>Room password<input name="room_password"></label><button class="btn btn-primary" type="submit">CREATE TOURNAMENT</button></form></div>
+        <div><h3>Pending requests</h3><div id="adminRequests" class="request-list"><p class="muted">Loading requests…</p></div></div>
+      </div>
+    </section>
+    <div id="toast" class="toast" role="status"></div>
+    <footer><span>DW KHAN TOURNAMENT</span><span>PLAY FAIR • RESPECT EVERY PLAYER</span></footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
