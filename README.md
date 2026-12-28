@@ -31,3 +31,5 @@ A responsive esports tournament portal source package with a dark gaming interfa
 This is a source project, not a deployed live backend and not a compiled APK. Google OAuth is not configured. Admin result entry exists at API level but there is no complete result-entry UI. Room credentials are not exposed in the public tournament listing. Add participant-only room access, audit logs, rate limiting, backups, HTTPS, security review, and applicable legal/age/payment compliance before handling real money.
 
 For Android packaging, follow `ANDROID_BUILD_GUIDE.md` after the HTTPS website is deployed. Android Studio, SDK, and signing credentials are required to produce a signed APK.
+
+See `BUILD_STATUS.md` for the exact implemented scope and remaining work. This package is not a live deployment or compiled APK.

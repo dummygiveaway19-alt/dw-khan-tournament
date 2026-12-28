@@ -22,6 +22,7 @@
         <h1>YOUR NEXT<br><span>VICTORY</span> STARTS HERE.</h1>
         <p class="hero-sub">Join tournaments, track your wallet and compete with the community.</p>
         <div class="hero-tags"><span>LIVE TOURNAMENTS</span><span>PLAYER WALLET</span><span>FAIR PLAY</span></div>
+        <a class="hero-cta" href="#authPanel">ENTER THE ARENA <b>↗</b></a>
       </div>
       <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="trophy">🏆</div><div class="hero-glow"></div><div class="hero-stamp">DW<br><small>ARENA</small></div></div>
     </section>
@@ -46,13 +47,15 @@
     </section>
 
     <section id="dashboard" class="hidden">
+      <div class="welcome-banner"><div><p class="eyebrow">WELCOME BACK, PLAYER</p><h2>READY FOR YOUR NEXT <span>BOOYAH?</span></h2><p>Find a match. Build your record. Claim the win.</p></div><div class="banner-emblem">🏆</div></div>
+      <div class="quick-stats"><div><span>🎮</span><b>DAILY MATCHES</b><small>Fresh battles</small></div><div><span>⚡</span><b>FAST JOIN</b><small>One tap entry</small></div><div><span>🏆</span><b>TOP PLAYERS</b><small>Prove your skill</small></div></div>
       <div class="section-head dashboard-head"><div><p class="eyebrow">PLAYER DASHBOARD</p><h2>Welcome to the Arena</h2></div><button id="refreshBtn" class="btn btn-ghost">↻ Refresh</button></div>
       <div class="wallet-grid">
         <article class="wallet-card"><span>DEPOSIT WALLET</span><strong id="depositBalance">₹0.00</strong><small>Entry fees</small></article>
         <article class="wallet-card wallet-winning"><span>WINNING WALLET</span><strong id="winningBalance">₹0.00</strong><small>Withdrawable winnings</small></article>
       </div>
       <div class="content-grid">
-        <section class="panel"><div class="section-head"><div><p class="eyebrow">FIND YOUR MATCH</p><h2>Open Tournaments</h2></div></div><div id="tournamentList" class="tournament-list"><p class="muted">Loading tournaments…</p></div></section>
+        <section class="panel"><div class="section-head"><div><p class="eyebrow">FIND YOUR MATCH</p><h2>Open Tournaments</h2></div><span class="live-dot">LIVE ARENA</span></div><div class="game-filters"><button class="filter-chip active" data-filter="all">ALL MATCHES</button><button class="filter-chip" data-filter="battle">BATTLE ROYALE</button><button class="filter-chip" data-filter="clash">CLASH SQUAD</button><button class="filter-chip" data-filter="1v1">1V1 DUEL</button></div><div id="tournamentList" class="tournament-list"><p class="muted">Loading tournaments…</p></div></section>
         <aside class="panel"><p class="eyebrow">WALLET ACTIONS</p><h2>Manage Funds</h2>
           <form id="depositForm" class="compact-form"><h3>Request deposit</h3><label>Amount (₹)<input name="amount" type="number" min="10" max="50000" step="0.01" required placeholder="Minimum ₹10"></label><label>Payment reference<input name="reference" maxlength="120" placeholder="UTR / reference (optional)"></label><button class="btn btn-primary" type="submit">SEND DEPOSIT REQUEST</button><p class="form-note">Admin approval is required to credit your wallet.</p></form>
           <div class="form-divider"></div>
@@ -69,6 +72,7 @@
         <div><h3>Pending requests</h3><div id="adminRequests" class="request-list"><p class="muted">Loading requests…</p></div></div>
       </div>
     </section>
+    <nav class="mobile-nav"><a href="#dashboard">⌂<span>HOME</span></a><a href="#tournamentList">⚔<span>MATCHES</span></a><a href="#depositForm">◈<span>WALLET</span></a><a href="#history">☻<span>PROFILE</span></a></nav>
     <div id="toast" class="toast" role="status"></div>
     <footer><span>DW KHAN TOURNAMENT</span><span>PLAY FAIR • RESPECT EVERY PLAYER</span></footer>
   </main>
