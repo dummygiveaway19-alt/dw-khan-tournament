@@ -1,0 +1,84 @@
+name: Build DW Khan Tournament Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      server_url:
+        description: "Deployed HTTPS URL of the Node.js backend (not GitHub Pages)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Validate backend URL
+        env:
+          SERVER_URL: ${{ inputs.server_url }}
+        run: |
+          case "$SERVER_URL" in
+            https://*) ;;
+            *) echo "Enter the deployed HTTPS backend URL, for example https://your-service.example.com"; exit 1 ;;
+          esac
+
+      - name: Create Capacitor Android wrapper
+        env:
+          SERVER_URL: ${{ inputs.server_url }}
+        run: |
+          if [ ! -d public ]; then
+            mkdir -p public
+            for file in index.html app.js style.css; do
+              if [ -f "$file" ]; then cp "$file" public/; fi
+            done
+          fi
+          test -f public/index.html || { echo "Could not find public/index.html (or root index.html)."; exit 1; }
+          npm init -y
+          npm install @capacitor/core@^7 @capacitor/android@^7
+          npm install --save-dev @capacitor/cli@^7
+          cat > capacitor.config.json <<EOF
+          {
+            "appId": "com.dwkhan.tournament",
+            "appName": "DW Khan Tournament",
+            "webDir": "public",
+            "server": {
+              "url": "${SERVER_URL}",
+              "cleartext": false
+            }
+          }
+          EOF
+          npx cap add android
+          npx cap sync android
+
+      - name: Build debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DW-Khan-Tournament-debug-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          
