@@ -1,35 +1,22 @@
-# DW KHAN TOURNAMENT — Full-stack source
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+</div>
 
-A responsive esports tournament portal source package with a dark gaming interface, player registration/login, tournament listing/joining, separate deposit and winning wallets, deposit/withdrawal requests, and an admin console.
+# Run and deploy your AI Studio app
 
-## Files
-- `server.js` — Express API and static web server
-- `public/index.html`, `public/style.css`, `public/app.js` — responsive web interface
-- `schema.sql` — PostgreSQL schema
-- `.env.example` — environment template
-- `ANDROID_BUILD_GUIDE.md` — steps for creating a native Android shell after deployment
+This contains everything you need to run your app locally.
 
-## Requirements
-- Node.js 18 or newer
-- PostgreSQL
-- Node.js hosting (GitHub Pages alone cannot run this backend)
+View your app in AI Studio: https://ai.studio/apps/8db601f9-d20e-4e77-8586-d26f3cc9576a
 
-## Deploy
-1. Create a PostgreSQL database and run `schema.sql`.
-2. Set environment variables from `.env.example` on your Node.js host: `DATABASE_URL`, a strong random `JWT_SECRET` (32+ characters), and initial `ADMIN_USERNAME` / `ADMIN_PASSWORD`.
-3. Run `npm install` then `npm start`.
-4. Test registration, login, tournament APIs, and admin actions before inviting players.
-5. Remove the bootstrap `ADMIN_PASSWORD` environment variable after confirming the first admin can log in.
+## Run Locally
 
-## Wallet rules in this source
-- Deposits require admin review before credit.
-- Withdrawals are ₹50–₹2,000 and are reserved/deducted from winning wallet on request.
-- Rejected withdrawals are refunded.
-- Approved payout is manual outside the app; this is not a payment gateway.
+**Prerequisites:**  [Android Studio](https://developer.android.com/studio)
 
-## Important scope / launch checks
-This is a source project, not a deployed live backend and not a compiled APK. Google OAuth is not configured. Admin result entry exists at API level but there is no complete result-entry UI. Room credentials are not exposed in the public tournament listing. Add participant-only room access, audit logs, rate limiting, backups, HTTPS, security review, and applicable legal/age/payment compliance before handling real money.
 
-For Android packaging, follow `ANDROID_BUILD_GUIDE.md` after the HTTPS website is deployed. Android Studio, SDK, and signing credentials are required to produce a signed APK.
-
-See `BUILD_STATUS.md` for the exact implemented scope and remaining work. This package is not a live deployment or compiled APK.
+1. Open Android Studio
+2. Select **Open** and choose the directory containing this project
+3. Allow Android Studio to fix any incompatibilities as it imports the project.
+4. Create a file named `.env` in the project directory and set `GEMINI_API_KEY` in that file to your Gemini API key (see `.env.example` for an example)
+5. Remove this line from the app's `build.gradle.kts` file: `signingConfig = signingConfigs.getByName("debugConfig")`
+6. Run the app on an emulator or physical device
+7. If you have already published your app in AI Studio, please [request upload key reset](https://support.google.com/googleplay/android-developer/answer/9842756#zippy=%2Crequest-an-upload-key-reset) in Google Play Console.
